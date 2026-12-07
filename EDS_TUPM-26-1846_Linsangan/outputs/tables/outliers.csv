@@ -1,0 +1,4 @@
+﻿variable,unit,lower_fence,upper_fence,flagged_below,flagged_above,flagged_total,flagged_percent
+stator_winding,degC,6.1875,135.8721,0,0,0,0.0000
+pm,degC,26.9588,100.5869,1808,0,1808,0.4494
+i_s,A,-212.4767,360.2131,0,0,0,0.0000

@@ -1,0 +1,10 @@
+# Package names only. After testing in your own venv, replace with: pip freeze > requirements.txt
+Flask
+Flask-WTF
+Flask-SQLAlchemy
+Flask-Login
+email-validator
+numpy
+pandas
+matplotlib
+plotly

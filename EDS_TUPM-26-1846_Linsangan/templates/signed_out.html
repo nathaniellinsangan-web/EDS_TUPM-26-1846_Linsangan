@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Signed out{% endblock %}
+{% block body_class %}auth cooling{% endblock %}
+{% block content %}
+<section class="auth-grid">
+  <div class="auth-card">
+    <h1>You are signed out</h1>
+    <p class="muted">Your session has ended and the windings have cooled down. Protected pages need a new sign-in.</p>
+    <p><a class="btn" href="{{ url_for('login') }}">Sign in again</a></p>
+  </div>
+</section>
+{% endblock %}

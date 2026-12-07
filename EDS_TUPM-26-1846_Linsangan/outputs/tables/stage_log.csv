@@ -1,0 +1,7 @@
+﻿stage,operation,rows_in,rows_out
+1 Load,Read CSV and verify the 13 required columns,1330816,1330816
+2 Standardize,Numeric conversion (0 failures); no unit conversion needed; derived i_s,1330816,1330816
+3 Filter,Keep profile_id 61 to 81 (20 profiles present); derive elapsed time,1330816,402356
+4 Clean,"Missing removed 0; duplicates removed 0; invalid removed 0; outliers flagged, not removed",402356,402356
+5 Analyze,"Descriptive, distribution, IQR outliers, correlation, group comparison",402356,402356
+6 Visualize,3 static PNG graphs and 2 playable HTML animations,402356,402356

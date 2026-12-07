@@ -1,0 +1,5 @@
+﻿variable_x,variable_y,n,pearson_r,spearman_rho,note
+i_s,stator_winding,402356,0.4286,0.4516,
+i_s,pm,402356,0.1559,0.1922,
+coolant,stator_winding,402356,0.6319,0.6348,
+motor_speed,stator_winding,402356,0.4072,0.4381,

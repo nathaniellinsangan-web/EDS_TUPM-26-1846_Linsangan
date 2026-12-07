@@ -1,0 +1,4 @@
+﻿variable,unit,count,mean,median,std,variance,variance_unit,mean_minus_median
+stator_winding,degC,402356,71.5781,71.9324,22.9166,525.1709,(degC)^2,-0.3543
+pm,degC,402356,63.7679,65.5540,13.6820,187.1978,(degC)^2,-1.7861
+i_s,A,402356,82.2252,66.7334,83.9390,7045.7491,(A)^2,15.4918

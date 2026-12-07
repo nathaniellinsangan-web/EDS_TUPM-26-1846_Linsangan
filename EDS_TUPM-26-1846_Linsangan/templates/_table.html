@@ -1,0 +1,8 @@
+{% macro table(t) %}
+{% if t %}
+<div class="tablewrap"><table class="data">
+  <thead><tr>{% for h in t.header %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for row in t.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<p class="muted">Not available yet. Run the analysis.</p>{% endif %}
+{% endmacro %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% from '_forms.html' import field %}
+{% block title %}Sign up{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block content %}
+<section class="auth-grid">
+    <p class="auth-caption">Create an account to view the {{ topic_id }} results.</p>
+  </div>
+  <div class="auth-card">
+    <h1>Sign up</h1>
+    <p class="muted">Use a password of at least 8 characters.</p>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.email, autocomplete="email", placeholder="name@example.com") }}
+      {{ field(form.password, autocomplete="new-password") }}
+      {{ field(form.confirm, autocomplete="new-password") }}
+      {{ form.submit(class_="btn") }}
+    </form>
+    <p class="muted">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

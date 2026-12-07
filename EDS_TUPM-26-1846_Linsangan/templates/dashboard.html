@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+<section class="dash-head">
+  <div>
+    <p class="topic">Topic ID {{ topic_id }}</p>
+    <h1>Research dashboard</h1>
+    <p class="muted">{{ project_title }}</p>
+  </div>
+  <form method="POST" action="{{ url_for('run_analysis') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="btn">Run analysis</button>
+  </form>
+</section>
+
+{% if not raw_present %}
+<p class="flash flash-warning">Dataset file not found. Place <code>measures_v2.csv</code> in <code>data/raw/</code>, then run the analysis.</p>
+{% endif %}
+
+<section class="panel">
+  <h2>Dataset summary</h2>
+  {% if summary %}
+  <p class="muted">Source: {{ summary.dataset.name }}, {{ summary.dataset.provider }} (<a href="{{ summary.dataset.url }}">dataset page</a>).
+    Subset: profile_id {{ summary.filter.profile_min }} to {{ summary.filter.profile_max }}
+    ({{ summary.filter.profiles_present }} profiles present).</p>
+  <div class="cards">
+    <div class="card"><b>{{ '{:,}'.format(summary.rows.final_rows) }}</b><span>observations analysed</span></div>
+    <div class="card"><b>{{ '{:,}'.format(summary.rows.after_filter) }}</b><span>rows after filter, before cleaning</span></div>
+    <div class="card"><b>{{ '{:,}'.format(summary.groups.n_low) }} / {{ '{:,}'.format(summary.groups.n_high) }}</b><span>low-load / high-load rows</span></div>
+    <div class="card"><b>{{ summary.timing_seconds.total }} s</b><span>last analysis run</span></div>
+  </div>
+  <p class="notice">Last generated {{ summary.generated_at }}. {{ summary.timing_scope }}</p>
+  <p><a href="{{ url_for('dataset') }}">Cleaning summary, data preview, and numerical tables</a></p>
+  {% else %}
+  <p class="muted">Select <b>Run analysis</b> to load the dataset, apply the filter, clean it, and generate every result on this page.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>Static graphs</h2>
+  {% if summary %}
+    {% for g in summary.figures %}
+    <div class="result">
+      <figure><img src="{{ url_for('serve_output', subpath='static/' ~ g.file) }}" alt="{{ g.title }}"><figcaption>Figure {{ loop.index }}. {{ g.title }}</figcaption></figure>
+      <p class="finding"><small>Question: {{ g.question }}</small>{{ g.finding }}</p>
+    </div>
+    {% endfor %}
+  {% else %}<p class="muted">No graphs yet.</p>{% endif %}
+</section>
+
+<section class="panel">
+  <h2>Data animations</h2>
+  {% if summary %}
+    {% for a in summary.animations %}
+    <div class="result">
+      <figure><iframe src="{{ url_for('serve_output', subpath='animations/' ~ a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+        <figcaption>Animation {{ loop.index }}. {{ a.title }}. Use the play and pause buttons under the plot.</figcaption></figure>
+      <p class="finding"><small>Frame variable: {{ a.frame_variable }}</small>{{ a.explains }}</p>
+    </div>
+    {% endfor %}
+  {% else %}<p class="muted">No animations yet.</p>{% endif %}
+</section>
+{% endblock %}

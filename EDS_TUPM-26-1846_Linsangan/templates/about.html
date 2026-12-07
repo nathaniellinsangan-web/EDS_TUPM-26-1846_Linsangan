@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<article class="prose">
+  <h1>Methodology</h1>
+  <h2>Dataset</h2>
+  <p>The dataset came from the Kaggle website which is uploaded by user "wkirgsn" from the Paderborn University in Germany. Data is measured from a permanent-magnet synchronous motor on a test bench sampled at 2 Hz across different measurement profiles with appropriate numbering.</p>
+  <h2>Processing stages</h2>
+  <p>The user loads up the dataset. Then, it's standardized by placing the CSV in one form before applying any calculations. the dataset is filtered to sort different profiles. The data is cleaned. Next, the data will be analyzed by applying calculations to obtain the required data. The data are then visualized by using graphs and presented in the website.</p>
+  <h2>Application features</h2>
+  <p>Registering an account uses hashed passwords. After register, the website contains the research dataset, an analysis run where calculations are done, and 5 graphs. </p>
+  <h2>Limitations</h2>
+  <p>The dataset has no overload labels. when high temperatures are observed, they are flagged with a statistical ruling and not confirmed as faulty data. </p>
+  <h2>Relationship to the paper</h2>
+  <p>The following data come from the same filter, rules, and definitions.</p>
+</article>
+{% endblock %}

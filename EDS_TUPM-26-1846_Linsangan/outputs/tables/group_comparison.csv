@@ -1,0 +1,5 @@
+﻿group,variable,unit,n,mean,median,std,variance,iqr
+low-load,stator_winding,degC,100589,56.7872,54.0820,19.9378,397.5175,30.5944
+low-load,pm,degC,100589,60.2992,62.1107,13.0600,170.5626,18.1126
+high-load,stator_winding,degC,100589,83.4257,82.6629,20.2310,409.2930,28.5445
+high-load,pm,degC,100589,66.3860,67.7484,14.0402,197.1282,17.3010

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from '_table.html' import table %}
+{% block title %}Dataset{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/results.css') }}">
+<h1>Dataset and analysis view</h1>
+{% if not raw_present %}<p class="flash flash-warning">Dataset file not found in <code>data/raw/</code>.</p>{% endif %}
+
+{% if not summary %}
+<p class="muted">Run the analysis from the dashboard to fill this page.</p>
+{% else %}
+<section class="panel">
+  <h2>Approved filter and comparison groups</h2>
+  <p>Filter: <b>profile_id {{ summary.filter.profile_min }} to {{ summary.filter.profile_max }}</b>, applied at {{ summary.filter.applied_at }}.
+    {{ summary.filter.profiles_present }} profiles are present in the file.</p>
+  <p>Groups: {{ summary.groups.rule }}. Cut-offs: {{ '%.1f'|format(summary.groups.low_cut) }} A and {{ '%.1f'|format(summary.groups.high_cut) }} A
+     (n = {{ '{:,}'.format(summary.groups.n_low) }} and {{ '{:,}'.format(summary.groups.n_high) }}).</p>
+  <p class="notice">Derived variables: i_s = sqrt(i_d² + i_q²) (A); elapsed time = row position within a profile ÷ {{ summary.conventions.sampling_hz }} Hz. Variance and standard deviation are sample statistics (ddof = {{ summary.conventions.ddof }}).</p>
+</section>
+
+<section class="panel">
+  <h2>Cleaning summary</h2>
+  {{ table(tables.cleaning_summary) }}
+  <h3>Stage log</h3>
+  {{ table(tables.stage_log) }}
+</section>
+
+<section class="panel">
+  <h2>Cleaned-data preview (first 20 rows)</h2>
+  {{ table(tables.cleaned_preview) }}
+</section>
+
+<section class="panel">
+  <h2>Numerical results</h2>
+  <h3>Descriptive statistics</h3>
+  <div class="result"><div>{{ table(tables.descriptive) }}</div><p class="finding">{{ summary.interpretations.descriptive }}</p></div>
+  <h3>Distribution</h3>
+  <div class="result"><div>{{ table(tables.distribution) }}</div><p class="finding">{{ summary.interpretations.distribution }}</p></div>
+  <h3>Outlier assessment (IQR rule, k = {{ summary.conventions.iqr_k }})</h3>
+  <div class="result"><div>{{ table(tables.outliers) }}</div><p class="finding">{{ summary.interpretations.outliers }}</p></div>
+  <h3>Correlation</h3>
+  <div class="result"><div>{{ table(tables.correlation) }}</div><p class="finding">{{ summary.interpretations.correlation }}</p></div>
+  <h3>Group comparison</h3>
+  <div class="result"><div>{{ table(tables.group_comparison) }}</div><p class="finding">{{ summary.interpretations.groups }}</p></div>
+</section>
+
+<section class="panel">
+  <h2>Saved files</h2>
+  <ul>{% for f in files %}<li><a href="{{ url_for('serve_output', subpath='tables/' ~ f) }}">{{ f }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

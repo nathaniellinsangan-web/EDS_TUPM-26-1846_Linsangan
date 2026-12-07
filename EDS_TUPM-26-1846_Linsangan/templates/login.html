@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_forms.html' import field %}
+{% block title %}Sign in{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block content %}
+<section class="auth-grid">
+  </div>
+  <div class="auth-card">
+    <h1>Sign in</h1>
+    <p class="muted">Open the research dashboard.</p>
+    <form method="POST" novalidate>
+      {{ form.hidden_tag() }}
+      {{ field(form.email, autocomplete="email", placeholder="name@example.com") }}
+      {{ field(form.password, autocomplete="current-password") }}
+      {{ form.submit(class_="btn") }}
+    </form>
+    <p class="muted">New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

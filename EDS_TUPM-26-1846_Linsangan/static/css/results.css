@@ -1,0 +1,15 @@
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 12px; }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.card b { display: block; font-size: 1.5rem; color: var(--warm); }
+.card span { color: var(--muted); font-size: .85rem; }
+.result { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; margin-top: 12px; }
+.finding { background: var(--bg); border-left: 4px solid var(--warm); border-radius: 6px; padding: 12px 14px; margin: 0; }
+.finding small { display: block; color: var(--muted); margin-bottom: 6px; }
+.tablewrap { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-size: .9rem; }
+table.data th, table.data td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.data th:first-child, table.data td:first-child { text-align: left; }
+table.data th { color: var(--muted); font-weight: 600; }
+.notice { color: var(--muted); font-size: .85rem; }
+@media (max-width: 760px) { .result { grid-template-columns: 1fr; } }
+figure iframe { height: 640px; }

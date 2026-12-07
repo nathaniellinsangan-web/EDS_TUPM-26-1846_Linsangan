@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-12-07T00:36:52",
+  "dataset": {
+    "name": "Electric Motor Temperature",
+    "provider": "Paderborn University (uploaded to Kaggle by wkirgsn)",
+    "url": "https://www.kaggle.com/datasets/wkirgsn/electric-motor-temperature",
+    "file": "measures_v2.csv",
+    "license": "CC BY-SA 4.0"
+  },
+  "filter": {
+    "profile_min": 61,
+    "profile_max": 81,
+    "profiles_present": 20,
+    "profile_ids": [
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      78,
+      79,
+      80,
+      81
+    ],
+    "applied_at": "Stage 3 (before cleaning)"
+  },
+  "rows": {
+    "raw": 1330816,
+    "raw_profiles": 69,
+    "after_filter": 402356,
+    "missing_removed": 0,
+    "duplicates_removed": 0,
+    "invalid_removed": 0,
+    "final_rows": 402356,
+    "conversion_failures": {
+      "u_q": 0,
+      "coolant": 0,
+      "stator_winding": 0,
+      "u_d": 0,
+      "stator_tooth": 0,
+      "motor_speed": 0,
+      "i_d": 0,
+      "i_q": 0,
+      "pm": 0,
+      "stator_yoke": 0,
+      "ambient": 0,
+      "torque": 0,
+      "profile_id": 0
+    }
+  },
+  "groups": {
+    "low_cut": 2.2819619149226114,
+    "high_cut": 145.4544193360679,
+    "n_low": 100589,
+    "n_high": 100589,
+    "rule": "low-load: i_s <= 25% percentile; high-load: i_s >= 75% percentile"
+  },
+  "conventions": {
+    "ddof": 1,
+    "skewness": "population moment coefficient g1",
+    "iqr_k": 1.5,
+    "sampling_hz": 2.0,
+    "temp_valid_range_degC": [
+      -40.0,
+      200.0
+    ],
+    "elapsed_time": "derived: row position within profile / sampling rate",
+    "i_s": "derived: sqrt(i_d^2 + i_q^2)"
+  },
+  "timing_seconds": {
+    "load": 1.02,
+    "standardize": 0.52,
+    "filter": 0.3,
+    "clean": 1.7,
+    "analyze": 1.34,
+    "visualize": 27.29,
+    "export_tables": 17.8,
+    "total": 49.96
+  },
+  "timing_scope": "Wall-clock time of run_pipeline() on this machine, reading 1,330,816 rows, filtering to 402,356.",
+  "interpretations": {
+    "descriptive": "Stator winding temperature averages 71.6 \u00b0C (median 71.9 \u00b0C, SD 22.9 \u00b0C, n = 402,356); permanent-magnet temperature averages 63.8 \u00b0C (median 65.6 \u00b0C, SD 13.7 \u00b0C). The winding mean and median are close, so extreme values do not pull the average much. Variance is in squared units, (\u00b0C)\u00b2; standard deviation is in \u00b0C.",
+    "distribution": "Winding temperature is roughly symmetric (skewness 0.03). Its middle half spans 32.4 \u00b0C while the full range is 112.4 \u00b0C, a moderate gap between typical and extreme values.",
+    "outliers": "The IQR rule flags 0 winding observations (0.00%): 0 above 135.9 \u00b0C and 0 below 6.2 \u00b0C. They are kept in the data. A flag is a statistical signal, not a confirmed fault: it may reflect a demanding operating event, a measurement issue, or valid variation.",
+    "correlation": "Current magnitude and winding temperature show a moderate positive association (Pearson r = 0.43, Spearman \u03c1 = 0.45, n = 402,356). Pearson captures linear association only; Spearman captures monotonic association. Rows sampled at 2 Hz are not independent, and association does not establish that current causes the temperature change.",
+    "groups": "High-load rows (i_s \u2265 145.5 A, n = 100,589) average 83.4 \u00b0C at the winding versus 56.8 \u00b0C for low-load rows (i_s \u2264 2.3 A, n = 100,589), a difference of +26.6 \u00b0C in this sample. Group limits are the 25th and 75th percentiles of i_s in the cleaned subset; the comparison is descriptive.",
+    "fig_histogram": "Median winding temperature is 54.1 \u00b0C for low-load and 82.7 \u00b0C for high-load rows. Greater separation between the two histograms means a larger load-related shift in winding temperature within this sample.",
+    "fig_boxplot": "The interquartile range is 30.6 \u00b0C (low-load) and 28.5 \u00b0C (high-load); points beyond the whiskers follow the same 1.5\u00d7IQR rule used in the outlier table.",
+    "fig_hexbin": "Darker-to-brighter bins mark where most rows fall. The Spearman \u03c1 of 0.45 summarizes the monotonic trend between current magnitude and winding temperature across all 402,356 rows."
+  },
+  "figures": [
+    {
+      "file": "winding_hist_by_group.png",
+      "title": "Winding temperature by load group",
+      "question": "Does winding temperature distribution shift between low-load and high-load rows?",
+      "finding": "Median winding temperature is 54.1 \u00b0C for low-load and 82.7 \u00b0C for high-load rows. Greater separation between the two histograms means a larger load-related shift in winding temperature within this sample."
+    },
+    {
+      "file": "winding_box_by_group.png",
+      "title": "Winding temperature spread by load group",
+      "question": "How do the median, spread, and flagged extremes compare between the groups?",
+      "finding": "The interquartile range is 30.6 \u00b0C (low-load) and 28.5 \u00b0C (high-load); points beyond the whiskers follow the same 1.5\u00d7IQR rule used in the outlier table."
+    },
+    {
+      "file": "current_vs_winding_hexbin.png",
+      "title": "Winding temperature versus current magnitude",
+      "question": "How does winding temperature relate to current magnitude across the whole subset?",
+      "finding": "Darker-to-brighter bins mark where most rows fall. The Spearman \u03c1 of 0.45 summarizes the monotonic trend between current magnitude and winding temperature across all 402,356 rows."
+    }
+  ],
+  "animations": [
+    {
+      "file": "temperature_time_series.html",
+      "title": "Temperature reveal, profile 65",
+      "frame_variable": "Derived elapsed time in minutes (row position / 2 Hz); frames reveal cumulative data on fixed axes.",
+      "explains": "Shows how winding and magnet temperatures rise and fall as the profile progresses, and which responds faster."
+    },
+    {
+      "file": "profiles_scatter.html",
+      "title": "Winding temperature versus current, profile by profile",
+      "frame_variable": "profile_id (one frame per measurement profile; frames are NOT time).",
+      "explains": "Shows whether the current-temperature pattern is similar across profiles or specific to some of them."
+    }
+  ],
+  "stage_log": [
+    {
+      "stage": "1 Load",
+      "operation": "Read CSV and verify the 13 required columns",
+      "rows_in": 1330816,
+      "rows_out": 1330816
+    },
+    {
+      "stage": "2 Standardize",
+      "operation": "Numeric conversion (0 failures); no unit conversion needed; derived i_s",
+      "rows_in": 1330816,
+      "rows_out": 1330816
+    },
+    {
+      "stage": "3 Filter",
+      "operation": "Keep profile_id 61 to 81 (20 profiles present); derive elapsed time",
+      "rows_in": 1330816,
+      "rows_out": 402356
+    },
+    {
+      "stage": "4 Clean",
+      "operation": "Missing removed 0; duplicates removed 0; invalid removed 0; outliers flagged, not removed",
+      "rows_in": 402356,
+      "rows_out": 402356
+    },
+    {
+      "stage": "5 Analyze",
+      "operation": "Descriptive, distribution, IQR outliers, correlation, group comparison",
+      "rows_in": 402356,
+      "rows_out": 402356
+    },
+    {
+      "stage": "6 Visualize",
+      "operation": "3 static PNG graphs and 2 playable HTML animations",
+      "rows_in": 402356,
+      "rows_out": 402356
+    }
+  ]
+}
